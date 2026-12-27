@@ -24,6 +24,7 @@ import {
 import { motion } from 'framer-motion';
 import api from '../lib/api';
 import toast from 'react-hot-toast';
+import StatCard from '../components/ui/StatCard';
 
 const Dashboard = () => {
     const [stats, setStats] = useState<any>(null);
@@ -99,69 +100,41 @@ const Dashboard = () => {
 
             {/* Stats Grid */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                <motion.div variants={item} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-                    <div className="absolute -right-4 -top-4 bg-brand-50 w-24 h-24 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
-                    <div className="relative">
-                        <div className="p-3 bg-brand-100 rounded-xl w-fit">
-                            <TrendingUp className="h-6 w-6 text-brand-600" />
-                        </div>
-                        <div className="mt-4">
-                            <p className="text-sm font-bold text-gray-500 uppercase tracking-wider">Total Revenue</p>
-                            <h3 className="text-2xl font-black text-gray-900 mt-1">KES {Number(stats.revenue.total_revenue).toLocaleString()}</h3>
-                            <p className="text-xs font-semibold text-green-600 mt-2 flex items-center">
-                                <ArrowUpRight className="h-3 w-3 mr-1" /> +12.5% vs last month
-                            </p>
-                        </div>
-                    </div>
-                </motion.div>
-
-                <motion.div variants={item} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-                    <div className="absolute -right-4 -top-4 bg-blue-50 w-24 h-24 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
-                    <div className="relative">
-                        <div className="p-3 bg-blue-100 rounded-xl w-fit">
-                            <CalendarCheck className="h-6 w-6 text-blue-600" />
-                        </div>
-                        <div className="mt-4">
-                            <p className="text-sm font-bold text-gray-500 uppercase tracking-wider">Active Bookings</p>
-                            <h3 className="text-2xl font-black text-gray-900 mt-1">{stats.bookings.pending}</h3>
-                            <p className="text-xs font-semibold text-gray-500 mt-2 flex items-center">
-                                High demand cycle active
-                            </p>
-                        </div>
-                    </div>
-                </motion.div>
-
-                <motion.div variants={item} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-                    <div className="absolute -right-4 -top-4 bg-indigo-50 w-24 h-24 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
-                    <div className="relative">
-                        <div className="p-3 bg-indigo-100 rounded-xl w-fit">
-                            <Tractor className="h-6 w-6 text-indigo-600" />
-                        </div>
-                        <div className="mt-4">
-                            <p className="text-sm font-bold text-gray-500 uppercase tracking-wider">Total Fleet</p>
-                            <h3 className="text-2xl font-black text-gray-900 mt-1">{stats.tractors.total}</h3>
-                            <p className="text-xs font-semibold text-brand-600 mt-2">
-                                {stats.tractors.available} units available now
-                            </p>
-                        </div>
-                    </div>
-                </motion.div>
-
-                <motion.div variants={item} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-                    <div className="absolute -right-4 -top-4 bg-emerald-50 w-24 h-24 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
-                    <div className="relative">
-                        <div className="p-3 bg-emerald-100 rounded-xl w-fit">
-                            <DollarSign className="h-6 w-6 text-emerald-600" />
-                        </div>
-                        <div className="mt-4">
-                            <p className="text-sm font-bold text-gray-500 uppercase tracking-wider">System Earnings</p>
-                            <h3 className="text-2xl font-black text-gray-900 mt-1">KES {Number(stats.revenue.system_earnings).toLocaleString()}</h3>
-                            <p className="text-xs font-semibold text-emerald-600 mt-2 flex items-center">
-                                Net platform profit (10%)
-                            </p>
-                        </div>
-                    </div>
-                </motion.div>
+                <StatCard
+                    variants={item}
+                    title="Total Revenue"
+                    value={`KES ${Number(stats.revenue.total_revenue).toLocaleString()}`}
+                    icon={TrendingUp}
+                    tone="brand"
+                    footnote={<><ArrowUpRight className="h-3 w-3 mr-1" /> +12.5% vs last month</>}
+                    footnoteClassName="text-green-600"
+                />
+                <StatCard
+                    variants={item}
+                    title="Active Bookings"
+                    value={stats.bookings.pending}
+                    icon={CalendarCheck}
+                    tone="blue"
+                    footnote="High demand cycle active"
+                />
+                <StatCard
+                    variants={item}
+                    title="Total Fleet"
+                    value={stats.tractors.total}
+                    icon={Tractor}
+                    tone="indigo"
+                    footnote={`${stats.tractors.available} units available now`}
+                    footnoteClassName="text-brand-600"
+                />
+                <StatCard
+                    variants={item}
+                    title="System Earnings"
+                    value={`KES ${Number(stats.revenue.system_earnings).toLocaleString()}`}
+                    icon={DollarSign}
+                    tone="emerald"
+                    footnote="Net platform profit (10%)"
+                    footnoteClassName="text-emerald-600"
+                />
             </div>
 
             {/* Charts Section */}

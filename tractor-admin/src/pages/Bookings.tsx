@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Search, Loader2, Calendar as CalendarIcon, MapPin, CheckCircle2, XCircle, Clock } from 'lucide-react';
+import { Search, Loader2, Calendar as CalendarIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import api from '../lib/api';
 import toast from 'react-hot-toast';
+import StatusBadge from '../components/ui/StatusBadge';
+import Pagination from '../components/ui/Pagination';
 
 const Bookings = () => {
     const [bookings, setBookings] = useState<any[]>([]);
@@ -47,16 +49,6 @@ const Bookings = () => {
         }, 400);
         return () => clearTimeout(delayDebounceFn);
     }, [searchTerm, statusFilter, dateRange.start, dateRange.end]);
-
-    const getStatusUI = (status: string) => {
-        switch (status) {
-            case 'completed': return { color: 'bg-green-100 text-green-800 border-green-200', icon: CheckCircle2 };
-            case 'pending': return { color: 'bg-yellow-100 text-yellow-800 border-yellow-200', icon: Clock };
-            case 'accepted': return { color: 'bg-blue-100 text-blue-800 border-blue-200', icon: MapPin };
-            case 'cancelled': return { color: 'bg-red-100 text-red-800 border-red-200', icon: XCircle };
-            default: return { color: 'bg-gray-100 text-gray-800', icon: Clock };
-        }
-    };
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
@@ -136,9 +128,6 @@ const Bookings = () => {
                                     </td>
                                 </tr>
                             ) : bookings.map((booking) => {
-                                const StatusUI = getStatusUI(booking.status);
-                                const StatusIcon = StatusUI.icon;
-                                
                                 return (
                                     <motion.tr initial={{ opacity: 0 }} animate={{ opacity: 1 }} key={booking.id} className="hover:bg-brand-50/40 transition-colors">
                                         <td className="px-6 py-5 whitespace-nowrap">
@@ -178,10 +167,7 @@ const Bookings = () => {
                                             </div>
                                         </td>
                                         <td className="px-6 py-5 whitespace-nowrap">
-                                            <span className={`inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold capitalize border ${StatusUI.color}`}>
-                                                <StatusIcon className="h-3.5 w-3.5 mr-1.5" />
-                                                {booking.status}
-                                            </span>
+                                            <StatusBadge kind="booking" status={booking.status} />
                                         </td>
                                     </motion.tr>
                                 );
@@ -191,28 +177,8 @@ const Bookings = () => {
                 </div>
                 
                 {/* Pagination Controls */}
-                {!loading && bookings.length > 0 && pagination.totalPages > 1 && (
-                    <div className="px-6 py-4 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
-                        <span className="text-sm text-gray-500 font-medium">
-                            Showing page <span className="font-bold text-gray-900">{pagination.page}</span> of <span className="font-bold text-gray-900">{pagination.totalPages}</span>
-                        </span>
-                        <div className="flex gap-2">
-                            <button 
-                                onClick={() => fetchBookings(pagination.page - 1)}
-                                disabled={pagination.page === 1}
-                                className="px-4 py-2 border border-gray-200 rounded-lg text-sm font-bold text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                            >
-                                Previous
-                            </button>
-                            <button 
-                                onClick={() => fetchBookings(pagination.page + 1)}
-                                disabled={pagination.page === pagination.totalPages}
-                                className="px-4 py-2 border border-gray-200 rounded-lg text-sm font-bold text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                            >
-                                Next
-                            </button>
-                        </div>
-                    </div>
+                {!loading && bookings.length > 0 && (
+                    <Pagination page={pagination.page} totalPages={pagination.totalPages} onPageChange={fetchBookings} />
                 )}
             </div>
         </motion.div>

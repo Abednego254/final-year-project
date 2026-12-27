@@ -3,6 +3,7 @@ import { Tractor, Search, Loader2, History, MapPin, Calendar, Clock, X, ChevronD
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../lib/api';
 import toast from 'react-hot-toast';
+import StatusBadge from '../components/ui/StatusBadge';
 
 const Tractors = () => {
     const [tractors, setTractors] = useState<any[]>([]);
@@ -53,15 +54,6 @@ const Tractors = () => {
             toast.error('Failed to load tractor tracking history.');
         } finally {
             setHistoryLoading(false);
-        }
-    };
-
-    const getStatusColor = (status: string) => {
-        switch (status) {
-            case 'available': return 'bg-green-100 text-green-800 border-green-200';
-            case 'busy': return 'bg-blue-100 text-blue-800 border-blue-200';
-            case 'maintenance': return 'bg-red-100 text-red-800 border-red-200';
-            default: return 'bg-gray-100 text-gray-800 border-gray-200';
         }
     };
 
@@ -127,9 +119,7 @@ const Tractors = () => {
                                 <div className="p-3 bg-brand-50 rounded-xl group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
                                     <Tractor className="h-6 w-6 text-brand-600 group-hover:text-white transition-colors" />
                                 </div>
-                                <span className={`border px-2.5 py-1 rounded-lg text-xs font-bold capitalize ${getStatusColor(tractor.status)}`}>
-                                    {tractor.status}
-                                </span>
+                                <StatusBadge kind="tractor" status={tractor.status} />
                             </div>
                             <h3 className="text-xl font-black text-gray-900">{tractor.license_plate}</h3>
                             <p className="text-sm font-medium text-gray-500 uppercase tracking-wide mt-1">{tractor.model}</p>
